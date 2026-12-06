@@ -1,75 +1,69 @@
-# React + TypeScript + Vite
+# Sushi Vaz — Landing page
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Landing page do Sushi Vaz, restaurante de omakase com casas em São Paulo (Jardins e Pinheiros) e no Rio de Janeiro (Leblon). O site apresenta a experiência, a galeria, o Kaitai, as casas e a equipe, e leva a reserva para o WhatsApp.
 
-Currently, two official plugins are available:
+## Seções
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Compostas em `src/App.tsx`:
 
-## React Compiler
+- **Nav** com navegação
+- **Hero**, **Experience** e **Gallery**
+- **Kaitai**
+- **Houses**: as três casas, com endereço, link de mapa e WhatsApp (dados em [`src/data/site.ts`](src/data/site.ts))
+- **Booking** e **Team**
+- **Footer**
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Tecnologias
 
-## Expanding the ESLint configuration
+- [React](https://react.dev/) 19, TypeScript e [Vite](https://vite.dev/)
+- [GSAP](https://gsap.com/) e [Motion](https://motion.dev/) para animações (`reducedMotion="user"`)
+- [Lenis](https://lenis.darkroom.engineering/) para rolagem suave
+- [lucide-react](https://lucide.dev/) para ícones
+- ESLint com `typescript-eslint`
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## Como executar
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+Requer Node.js e npm.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://npmx.dev/package/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://npmx.dev/package/eslint-plugin-react-dom) for React-specific lint rules:
+| Comando | Descrição |
+|---|---|
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` | Checagem de tipos (`tsc -b`) e build de produção |
+| `npm run lint` | ESLint |
+| `npm run preview` | Pré-visualização do build |
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## Estrutura
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-
+```text
+.
+├── index.html
+├── public/            # Fotos, vídeos, logo e imagens do nigiri (WebP)
+├── scripts/           # Utilitários Python de tratamento de mídia
+└── src/
+    ├── App.tsx
+    ├── animations/    # SushiAssembly, SushiPhoto, Waves
+    ├── components/    # Nav, Reveal, ícones
+    ├── data/site.ts   # Contato e dados das casas
+    ├── hooks/         # useLenis
+    ├── lib/           # gsap, playVideo
+    ├── sections/      # Seções da página
+    └── styles/global.css
 ```
+
+### Scripts de mídia
+
+A pasta `scripts/` traz utilitários em Python usados para tratar mídia (remoção de fundo por chroma key):
+
+- `key_chef.py`: remove o fundo cinza do vídeo do chef e gera WebM com transparência (usa `imageio_ffmpeg`, NumPy, Pillow e SciPy).
+- `key_nigiri.py` e `key_folha.py`: recortam o fundo de imagens do nigiri e da folha decorativa e salvam em WebP/PNG (usam NumPy e Pillow).
+
+Os dois últimos apontam para um caminho de entrada fixo do ambiente do autor (`ASSETS`) e precisam ser ajustados para uso em outra máquina. Não são necessários para executar o site.
+
+## Licença
+
+[MIT](LICENSE).
